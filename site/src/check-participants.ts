@@ -10,6 +10,7 @@ runCheck({
   audience: 'participants',
   content,
   askOrg: false,
+  showScore: false,
   copy: {
     chooserEyebrow: 'Course check',
     chooser: { before: 'At the start of the course', after: 'At the end of the course' },
