@@ -103,9 +103,9 @@ export function validateQuestions(file, audience) {
       });
     }
   }
-  // trainer check: the right answer must be shorter than the longest wrong one, in both languages,
+  // both checks: the right answer must be shorter than the longest wrong one, in every language,
   // so picking the longest option is not a way to pass
-  if (audience === 'trainers') {
+  {
     for (const q of file.questions) {
       for (const [lang, opts] of [['English', q.options], ['Arabic', q.options_ar]]) {
         if (!opts) continue;

@@ -48,10 +48,7 @@ test.describe('participant course check', () => {
     await start(page, 'Rania Haddad', 'rania.haddad@example.com');
     await answerAll(page, participantQs, 10);
     await expect(page.locator('#doneTitle')).toHaveText('Thank you, Rania. Your answers are saved.');
-    const cells = page.locator('.cmp > div');
-    await expect(cells).toHaveCount(2);
-    await expect(cells.nth(0)).toHaveText(/5 \/ 12\s*Start of course/);
-    await expect(cells.nth(1)).toHaveText(/10 \/ 12\s*Today/);
+    await expect(page.locator('.cmp')).toHaveCount(0); // no score on the end screen (Alex, 22 Dec)
     await expect(page.locator('#doneBody')).toContainText('Keep practising for the next 30 days with your Launch Kit.');
     await noHorizontalScroll(page);
     await shot(page, info, '04-participant-done-after');

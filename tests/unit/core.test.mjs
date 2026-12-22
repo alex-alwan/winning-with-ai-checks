@@ -564,4 +564,13 @@ describe('content checks', () => {
     ar.questions[0].options_ar[q.key] += ' وهذا يجعلها أطول خيار بفارق كبير جداً عن البقية';
     expect(() => validateQuestions(ar, 'trainers')).toThrow(/tq1 right answer is the longest Arabic option/);
   });
+
+  it('refuses a participant question whose right answer is the longest option', async () => {
+    const { validateQuestions } = await import('../../scripts/content.mjs');
+    const { readFileSync } = await import('node:fs');
+    const p = JSON.parse(readFileSync(new URL('../../content/participant-questions.json', import.meta.url), 'utf8'));
+    const q = p.questions[0];
+    q.options[q.key] += ' and this makes it the longest of them all by far';
+    expect(() => validateQuestions(p, 'participants')).toThrow(/q1 right answer is the longest English option/);
+  });
 });
